@@ -18,7 +18,7 @@ Bizcardz.ai is free to use. The end result is a ZIP file with your card as a KiC
 
 Update: I took the sources offline. I bought a 60W MOPA Fiber Laser and I'm planning to make this a small business hedge against AI maybe taking away digital-only work.
 
-<img src="/assets/img/other/cardz.jpg" height="300">
+<img src="/assets/md-img/other/cardz.jpg" height="300">
 
 ## Hecate.video
 [Hecate.video](https://hecate.video/) started when I found a blogpost by [Tinfoil.sh](https://tinfoil.sh/blog) explaining their AI inference infra. Tinfoil uses [Trusted execution environments](https://en.wikipedia.org/wiki/Trusted_execution_environment) AKA "TEEs" which I became familiar with around 2015 while at Signal. Signal was the first real user of Intel SGX. Years later I have started working with AWS Nitro TEEs to make [Lock.host](https://lock.host/) which I will write more about another time.
@@ -29,4 +29,4 @@ Hecate.video works by installing (unmodified) Signal Android into an Android emu
 
 I love Blade Runner and Blade Runner 2049 and I think this is one of the more Cypherpunk things I have done. [Sources on GitHub](https://github.com/rhodey/hecate).
 
-<img src="/assets/img/hecate/pic1.jpg" height="300"> <img src="/assets/img/hecate/pic2.jpg" height="300"> <img src="/assets/img/hecate/pic3.jpg" height="300">
+<img src="/assets/md-img/hecate/pic1.jpg" height="300"> <img src="/assets/md-img/hecate/pic2.jpg" height="300"> <img src="/assets/md-img/hecate/pic3.jpg" height="300">

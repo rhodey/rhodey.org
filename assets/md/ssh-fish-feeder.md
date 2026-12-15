@@ -13,7 +13,7 @@ Now, by this time I wasn't the biggest fan of my gilled roommates but letting th
 
 > Then it hit me, my favorite hack. I found salvation in my desktop computer, a pencil, a pen cap, string, magnets, and three seven day feeding triangles.
 
-![the ssh fish feeder](/assets/img/other/ssh-fish-feeder.jpg)
+![the ssh fish feeder](/assets/md-img/other/ssh-fish-feeder.jpg)
 
 I wish I had more pictures to show, but alas, that and these words will have to do. On the left is my desktop with internet connection via ethernet running Debian and an SSH service. Inside of the CD tray is tucked one seven day feeding triangle. At the corner of the CD tray I taped a magnet inline with the pen cap at the end of my pencil. A string runs from the feeding triangle on the right back to the pen cap and on the left end of the string is another small magnet. It all comes together like this:
 

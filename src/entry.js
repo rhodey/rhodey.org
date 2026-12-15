@@ -32,7 +32,7 @@ class BlogEntry extends Component {
     if (!markedup) {
       return html`
         <div class="blogLoading row">
-          <img class="col-xs-12" src="/assets/img/loading.gif"></img>
+          <img class="col-xs-12" src="/assets/loading.gif"></img>
         </div>`
     }
 

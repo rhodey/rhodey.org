@@ -42,7 +42,7 @@ GraphViz supports multiple graph layout strategies, my personal favorite for thi
 $ dot -Kfdp -Tpng emails-unique.dot > emails-unique.png
 ```
 
-![the result](/assets/img/other/stratfor-graph.jpg)
+![the result](/assets/md-img/other/stratfor-graph.jpg)
 
 When I make the time I plan to color the edges of the graph based off of relationship strength judged by email count, attachments, and a few other things. The Ada code I whipped up for this is pretty bare-bones with no attempt to break anything out to separate packages.
 
