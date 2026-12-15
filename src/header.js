@@ -1,7 +1,7 @@
-const html = require('choo/html')
-const Component = require('choo/component')
+import html from 'choo/html'
+import Component from 'choo/component'
 
-module.exports = class Header extends Component {
+export default class Header extends Component {
   constructor(id, state, emit) {
     super(id)
   }

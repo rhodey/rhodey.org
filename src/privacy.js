@@ -1,8 +1,8 @@
-const html = require('choo/html')
+import html from 'choo/html'
 
 const title = 'Privacy Policy'
 
-module.exports = function privacy(state, emit) {
+export default function privacy(state, emit) {
   (state.title !== title) && emit('DOMTitleChange', title)
   return html`
     <div class="app sans-serif pa3">

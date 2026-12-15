@@ -1,10 +1,9 @@
-const raw = require('choo/html/raw')
-const html = require('choo/html')
-const toHTML = require('marked')
-const Component = require('choo/component')
-const Header = require('./header.js')
-
-const LIST = require('./list.js')
+import raw from 'choo/html/raw'
+import html from 'choo/html'
+import toHTML from 'marked'
+import Component from 'choo/component'
+import Header from './header.js'
+import LIST from 'virtual:blog-list'
 
 const WAVES = [
   "🌊🌊",
@@ -65,7 +64,7 @@ class BlogListItem extends Component {
 
 const title = 'rhodey.org'
 
-module.exports = function home(state, emit) {
+export default function home(state, emit) {
   (state.title !== title) && emit('DOMTitleChange', title)
 
   const rows = Object.keys(LIST).map(

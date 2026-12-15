@@ -1,10 +1,29 @@
-const choo = require('choo')
+import choo from 'choo'
+import LIST from 'virtual:blog-list'
+import home from './home.js'
+import entry from './entry.js'
+import privacy from './privacy.js'
+import notFound from './404.js'
+
 const app = choo()
 
 function store(state, emitter) {
   state.fetch = {}
   state.fetching = false
   state.counter = 0
+
+  emitter.on('fetch', (key) => {
+    if (state.fetching || state.fetch[key]) { return }
+    state.fetching = true
+    const url = (LIST[key] && LIST[key].fname) || `/assets/md/${key}.md`
+    fetch(`${url}?${Date.now()}`)
+      .then((res) => res.text())
+      .then((txt) => {
+        state.fetch[key] = txt
+        state.fetching = false
+        emitter.emit('render')
+      }).catch(console.error)
+  })
 
   emitter.on('DOMContentLoaded', () => {
     setInterval(() => emitter.emit('animate'), 800)
@@ -13,32 +32,23 @@ function store(state, emitter) {
       state.counter -= 1
       emitter.emit('render')
     })
-
-    emitter.on('fetch', (key) => {
-      if (state.fetching || state.fetch[key]) { return }
-      state.fetching = true
-      fetch(`/assets/md/${key}.md?${Date.now()}`)
-        .then((res) => res.text())
-        .then((txt) => {
-          state.fetch[key] = txt
-          state.fetching = false
-          emitter.emit('render')
-        }).catch(console.error)
-    })
   })
 }
 
 app.use(store)
-app.use(require('choo-devtools')())
+if (import.meta.env.DEV) {
+  const { default: devtools } = await import('choo-devtools')
+  app.use(devtools())
+}
 
-app.route('/', require('./home.js'))
-app.route('/blog/:path', require('./entry.js'))
-app.route('/privacy', require('./privacy.js'))
-app.route('/*', require('./404.js'))
+app.route('/', home)
+app.route('/blog/:path', entry)
+app.route('/privacy', privacy)
+app.route('/*', notFound)
 
 app.route('/blog/ai-ching-rejected-by-apple', (state, emit) => {
   emit('replaceState', '/blog/introducing-the-ai-ching')
-  return require('./entry.js')(state, emit)
+  return entry(state, emit)
 })
 
-module.exports = app.mount('.app')
+export default app.mount('.app')

@@ -1,8 +1,8 @@
-const html = require('choo/html')
+import html from 'choo/html'
 
 const title = 'Not found'
 
-module.exports = function notFound(state, emit) {
+export default function notFound(state, emit) {
   (state.title !== title) && emit('DOMTitleChange', title)
   return html`
     <div class="app sans-serif pa3">

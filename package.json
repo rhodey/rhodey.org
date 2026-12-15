@@ -3,19 +3,19 @@
   "version": "1.2.0",
   "license": "MIT",
   "private": true,
+  "type": "module",
   "scripts": {
-    "list": "node src/gen-list.js",
-    "build": "npm run list && browserify src/index.js -o dist/bundle.js && cp -r index.html assets dist/",
-    "dev": "npm run list && bhr src/index.js index.html assets/ -o dist/bundle.js"
+    "build": "vite build",
+    "dev": "vite"
   },
   "dependencies": {
     "choo": "^7.1.0",
-    "marked": "0.3.6",
-    "highlight.js": "9.6.0"
+    "highlight.js": "9.6.0",
+    "marked": "0.3.6"
   },
   "devDependencies": {
     "choo-devtools": "^3.0.4",
-    "browserify": "^17.0.0",
-    "browserify-hot-reload": "^1.2.1"
+    "events": "^3.3.0",
+    "vite": "^8.4.4"
   }
 }
