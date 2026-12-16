@@ -2,14 +2,14 @@
 flight-sim
 December 16, 2026
 MonsterFt Flight Simulator
-MonsterFt and MonsterXt working together to [24/7 fly](https://www.youtube.com/@AmericanSmeagol/live) an F-14 using X-Plane 12 flight simulator. The simulation drives a number of F-14 stunts while also simulating a large number of hardware faults ("chaos") and showing that control of the plane is not lost.
+MonsterFt and MonsterXt working together to [24/7 fly](https://www.youtube.com/@americansmeagol/live) an F-14 using X-Plane 12 flight simulator. The simulation drives a number of F-14 stunts while also simulating a large number of hardware faults ("chaos") and showing that control of the plane is not lost.
 <!--no banner-->
 !!!
 
 
-[MonsterFt](https://github.com/rhodey/MonsterFt) and [MonsterXt](https://github.com/rhodey/MonsterXt) working together to [24/7 fly](https://www.youtube.com/@AmericanSmeagol/live) an F-14 using X-Plane 12 flight simulator. The simulation drives a number of F-14 stunts while also simulating a large number of hardware faults ("chaos") and showing that control of the plane is not lost.
+[MonsterFt](https://github.com/rhodey/MonsterFt) and [MonsterXt](https://github.com/rhodey/MonsterXt) working together to [24/7 fly](https://www.youtube.com/@americansmeagol/live) an F-14 using X-Plane 12 flight simulator. The simulation drives a number of F-14 stunts while also simulating a large number of hardware faults ("chaos") and showing that control of the plane is not lost.
 
-<a href="https://www.youtube.com/@AmericanSmeagol/live">
+<a href="https://www.youtube.com/@americansmeagol/live">
   <img src="https://lock.host/assets/demo-thumb.jpg" alt="Watch the 24/7 live demo" width="600">
 </a>
 
