@@ -25,12 +25,22 @@ MonsterFt plays the role of Ground Control in the simulation.
 
 MonsterXt is MonsterFt with RAM instead of SQLite. Your drone autopilot (example) compiles from C to [WASM](https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Concepts) and at each step MonsterXt checks that the WASM-owned memory is identical. Like MonsterFt a cluster of 3 nodes needs 2 to agree and nodes that disagree are repaired online.
 
-MonsterXt works with RAM meaning that it is a match for applications which can tolerate starting from fresh after eg power-off. Your app AKA C function will be called with `seq == 1 && idx == 0` at the right times.
-
 MonsterXt plays the role of Autopilot in the simulation and runs at 30Hz.
 
-## Raspi Zero (Xt Cluster)
+## Hardware
 
-Full sources [Here on GitHub](https://github.com/rhodey/MonsterXt/tree/main/demo). IMU sensor readings, actuator controls, and an RF link are all simulated too. See below 3 Raspi Zero 2W wired 2 UART each. More at [Lock.host](https://lock.host/):
+3x [Raspi Zero 2W](https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/) + 3x [FT2232H UART](https://www.digikey.com/en/products/detail/ftdi-future-technology-devices-international-ltd/FT2232H-MINI-MODULE/2027252) give 750 KB/s full duplex between every Xt cluster node. The Ft cluster nodes run on a Macbook Neo alongside the X-Plane 12 simulator.
 
 ![three raspberry pi zero 2w connected by uart](/assets/md-img/raspi3.jpg)
+
+## Arch/System
+
+Full sources [Here on GitHub](https://github.com/rhodey/MonsterXt/tree/main/demo). 3 `ft-node` and 3 `xt-node` are wrapped by 6 total `super-node`. The ft node leader commits airshow stunts and logs `record_black_box` snapshots every 1.5s. All ft nodes listen for `sync` events (cluster agreement) and forward stunts onto the RF uplink so that only 1 of 3 ft needs RF to succeed.
+
+All xt nodes forward RF commands and IMU samples onto the leader and leader uses a TDMA-like schedule to collect RF and IMU buffers and append them to the cluster. All xt nodes run their C/WASM state machine over input buffers. Again the `sync` event is listened to for agreement, then control outputs go to `flight-bridge` which emulates 2 of 3 voting over actuator controls.
+
+6 `super-node` basically wrap ft/xt nodes as child processes and middle-man all their cluster-wide comms and serve all RF and IMU reads so that the many different fault simulations can be stepped through. `flight-bridge` deals with X-Plane UDP API and `demo` is the parent/root that spawns everything and orchestrates the chaos schedule.
+
+## Benchmark
+
+Ft latency **1.6ms, 2.5ms** (Same-AZ, Multi-AZ commit) dropped to **0.8ms, 1.4ms** (p95) since last writing. And Ft throughput **108k, 97k CMD/s** climbed to **213k, 195k CMD/s** (batch 1024). Xt newly introduced does **0.2ms** and **626k CMD/s** (batch 1024) on loopback/localhost. Xt may be deployed with a wider variety of transports versus Ft so loopback I think is the right measure to provide.
